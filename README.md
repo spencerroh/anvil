@@ -7,7 +7,8 @@ A local-first, issue-driven development runner for coding agents. Anvil picks up
 Status: design and bootstrap only. No executable implementation yet.
 
 ## Proposed first release
-- One local worker, one active job, multiple configured repositories.
+- Controller and Worker roles separated from the start; one local worker for initial validation, then multiple workers on separate PCs before unattended operation.
+- One active job per worker by default; centralized queue, atomic claims, and worker-initiated polling over a private authenticated HTTP API for multi-PC use.
 - GitHub issue polling and explicit authorization.
 - Codex CLI adapter; future agents can implement the same interface.
 - Isolated worktrees, bounded execution, test reports, draft PRs.
