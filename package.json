@@ -1,0 +1,12 @@
+{
+  "name": "anvil-local-runner",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.14.0", "npm": "11.9.0" },
+  "packageManager": "npm@11.9.0",
+  "scripts": {
+    "anvil": "node src/cli.ts",
+    "test": "node --test test/runner.test.ts"
+  }
+}
