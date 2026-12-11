@@ -7,6 +7,6 @@ Anvil is a generic local development runner, not a project-specific build system
 - Only process explicitly configured repositories and approved jobs. Require an exact revision approval; do not trust a ready label alone.
 - No unrestricted agent permissions, automatic merge, privileged execution, secret disclosure, or external artifact publication.
 - Use mock GitHub/agent adapters for tests. Real execution requires explicit local operator configuration.
-- Do not introduce a public webhook listener or remote arbitrary command service in MVP.
+- Do not introduce a public webhook listener or remote arbitrary command service. Keep Controller/Worker contracts separate from M0; multi-PC transport must be private, authenticated and worker-initiated, with centralized atomic claims and safe lease reconciliation. Do not bypass authorization or introduce automatic retry of uncertain executions.
 - Never commit tokens, real machine paths, private repo configuration, worktrees, logs, databases or artifacts.
 - Keep changes small, test failures and recovery paths, document actual commands and results. Never claim unexecuted tests passed.
