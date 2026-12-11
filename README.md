@@ -4,7 +4,7 @@
 
 A local-first, issue-driven development runner for coding agents. Anvil picks up explicitly approved GitHub issues, runs an agent in an isolated project workspace, executes configured verification, and returns a pull request and review evidence.
 
-M0 is implemented. The local CLI validates configuration and previews eligibility with a mock GitHub provider. See the [setup guide](docs/SETUP.md) to run it.
+The local CLI defaults to dry-run. Operators can poll configured repositories into a SQLite queue and manually run one approved revision in a dedicated worktree. Operators can then verify the changes with trusted hooks and publish the verified tree for review in a GitHub draft PR. See the [setup guide](docs/SETUP.md) for container requirements and validation status.
 
 ## Proposed first release
 - One local worker, one active job, multiple configured repositories.

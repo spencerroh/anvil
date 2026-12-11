@@ -8,17 +8,22 @@ export function revision(issue: Issue): string {
   ])).digest('hex')
 }
 
-export async function preview(config: Config, github: GitHubAdapter) {
-  const eligible = []
+export async function discover(config: Config, github: GitHubAdapter) {
+  const candidates = []
   for (const repository of config.repositories) {
     for (const issue of await github.list(repository)) {
       if (issue.repository !== repository || issue.state !== 'open' || issue.ready !== true) continue
       const hash = revision(issue)
-      if (config.approvals.some(a => a.repository === repository && a.number === issue.number
-        && config.actorIds.includes(a.actorId) && a.revision === hash)) {
-        eligible.push({ repository, number: issue.number, revision: hash })
-      }
+      const approved = (typeof issue.readyActorId === 'string' && config.actorIds.includes(issue.readyActorId))
+        || config.approvals.some(a => a.repository === repository && a.number === issue.number
+        && config.actorIds.includes(a.actorId) && a.revision === hash)
+      candidates.push({ repository, number: issue.number, revision: hash, approved })
     }
   }
-  return eligible
+  return candidates
+}
+
+export async function preview(config: Config, github: GitHubAdapter) {
+  return (await discover(config, github)).filter(job => job.approved)
+    .map(({ repository, number, revision }) => ({ repository, number, revision }))
 }

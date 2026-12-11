@@ -6,6 +6,7 @@ export interface Issue {
   title: string
   body: string
   updatedAt: string
+  readyActorId?: string
 }
 
 export interface GitHubAdapter {

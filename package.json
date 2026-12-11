@@ -7,6 +7,6 @@
   "packageManager": "npm@11.9.0",
   "scripts": {
     "anvil": "node src/cli.ts",
-    "test": "node --test test/runner.test.ts"
+    "test": "node --test test/*.test.ts"
   }
 }
