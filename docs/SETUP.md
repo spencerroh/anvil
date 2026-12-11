@@ -7,4 +7,9 @@ Implementation pending; these are prerequisites, not working installation comman
 5. Verify dry-run discovers only approved jobs; run a harmless test issue manually, inspect branch/PR/report.
 6. Enable polling only after authorization, isolation and cancellation tests pass. Configure OS-native service or supervisor after interactive setup; no elevated privileges.
 7. Keep PC awake and connected. For rendered video, use a separately validated graphics-capable session.
-No inbound port forwarding required for polling. Exact commands will be added after implementation and local validation.
+## Multi-PC setup (planned)
+- Install Controller and Worker on the first PC, Worker only on the second PC. Each Worker needs Git, agent authentication and relevant project tools.
+- Configure the Controller's private LAN/VPN endpoint, TLS and unique revocable worker credentials; enroll each Worker explicitly. Configure local repository allowlists, workspace roots, capabilities and trusted verification commands independently per machine.
+- Workers initiate registration and polling; they need no inbound listener. Restrict the Controller listener to trusted private-network clients, without public port forwarding. Keep the Controller database local.
+- Validate two concurrent independent test jobs and simulated disconnect/restart before enabling unattended execution. Do not assign dependent work until predecessors are confirmed complete.
+No public inbound port forwarding is required. Exact commands will be added after implementation and local validation.
